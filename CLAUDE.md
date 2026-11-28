@@ -167,7 +167,10 @@ python3 -c "import json;[json.load(open(f'data/{n}.json',encoding='utf-8')) for 
 python3 build.py
 ```
 
-## 公開先
+## 公開先と合言葉
 
-- GitHub Pages: https://oceanhermit.github.io/kizuna/
-- `main` ブランチにあるものがそのまま公開されます（ビルド工程はありません）
+- **Cloudflare Pages に移行中**（手順と状況は `docs/hosting.md`）。移行が済むまでは GitHub Pages: https://oceanhermit.github.io/kizuna/
+- `main` に push すると公開されます。Cloudflare は `tools/cf_build.sh` で、公開するファイルだけを `dist/` に集めます
+- サイトの前に**合言葉の関門**（`functions/_middleware.js`）があります。合言葉は Cloudflare の環境変数 `SITE_PASSWORD` にだけ置き、
+  **リポジトリ・コミットメッセージ・チャットに書かないこと**
+- 新しいページのフォルダは `cf_build.sh` が自動で含めます。逆に、公開したくないファイルを足したら `cf_build.sh` の除外に加えること
